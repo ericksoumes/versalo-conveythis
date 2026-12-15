@@ -1,0 +1,120 @@
+---
+import { languages } from '../data/languages';
+
+const pages = [
+  { en: 'Home', fr: 'Accueil' },
+  { en: 'Wool scarf', fr: 'Écharpe en laine' },
+  { en: 'Delivery', fr: 'Livraison' },
+  { en: 'About us', fr: 'À propos' },
+];
+---
+
+<section class="panel showcase" data-pin aria-labelledby="benefits-title">
+  <div class="panel-inner wrap">
+    <h2 id="benefits-title">Your store, in your customer’s language</h2>
+
+    <div class="benefits">
+      <article class="benefit benefit-demo">
+        <div class="benefit-copy">
+          <h3>Let shoppers read before they buy</h3>
+          <p>
+            A customer in Lyon reads about your wool scarf in French. A customer
+            in Hamburg reads about the same scarf in German.
+          </p>
+          <div class="langs" role="group" aria-label="Show the product page in">
+            {
+              languages.map(({ code, label }, i) => (
+                <button
+                  type="button"
+                  lang={code}
+                  data-lang={i}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  {label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="shop">
+          <picture>
+            <source type="image/avif" srcset="/images/scarf-product.avif" />
+            <img
+              src="/images/scarf-product.webp"
+              width="800"
+              height="800"
+              alt="Red wool scarf with cream and yellow stripes"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="stack" id="shop-page">
+            {
+              languages.map(({ code, name, text, cart, nav }, i) => (
+                <div class:list={['shop-page', { 'is-on': i === 0 }]} lang={code}>
+                  <p class="shop-nav">
+                    {nav.map((item) => (
+                      <span>{item}</span>
+                    ))}
+                  </p>
+                  <p class="shop-name">{name}</p>
+                  <p class="shop-price">$48</p>
+                  <p>{text}</p>
+                  <p class="shop-cart">{cart}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+
+      <article class="benefit" data-play>
+        <div class="benefit-copy">
+          <h3>Translate the whole store at once</h3>
+          <p>
+            Click once and Versalo puts your store into 30 languages. You don’t
+            have to send product copy back and forth in spreadsheets.
+          </p>
+        </div>
+        <div class="pages" aria-hidden="true">
+          <div class="pages-switch">
+            Translate store <span class="switch"></span>
+          </div>
+          {
+            pages.map(({ en, fr }, i) => (
+              <div class="page-row" style={`--i: ${i}`}>
+                <span class="page-en">{en}</span>
+                <span class="page-fr" lang="fr">
+                  {fr}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </article>
+
+      <article class="benefit benefit-store">
+        <div class="benefit-copy">
+          <h3>Keep the store you already run</h3>
+          <p>
+            There’s no second shop to build for each country. You have one
+            Shopify store, and more people can read it.
+          </p>
+        </div>
+        <div class="rail" aria-hidden="true">
+          <p>Your Shopify store</p>
+          <div class="rail-tags">
+            {
+              languages.map(({ code }) => (
+                <div class="tag-hang">
+                  <div class="tag">{code.toUpperCase()}</div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

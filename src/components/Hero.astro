@@ -1,0 +1,62 @@
+---
+import { languages } from '../data/languages';
+---
+
+<section class="hero" data-pin>
+  <div class="hero-stage">
+    <picture class="hero-image">
+      <source
+        media="(max-width: 47.99rem)"
+        type="image/avif"
+        srcset="/images/scarf-tall.avif"
+      />
+      <source
+        media="(max-width: 47.99rem)"
+        type="image/webp"
+        srcset="/images/scarf-tall.webp"
+      />
+      <source type="image/avif" srcset="/images/scarf-wide.avif" />
+      <img
+        src="/images/scarf-wide.webp"
+        width="1800"
+        height="1080"
+        alt="Close-up of a red striped wool scarf in low light"
+        fetchpriority="high"
+      />
+    </picture>
+
+    <header class="wrap nav">
+      <p class="wordmark">Versalo</p>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="button button-small" href="#signup">Sign up</a>
+    </header>
+
+    <div class="hero-tag tag-hang">
+      <div class="tag">
+        <div class="stack" id="hero-tag">
+          {
+            languages.map(({ code, name }, i) => (
+              <div class:list={['tag-face', { 'is-on': i === 0 }]}>
+                <span class="tag-lang">{code.toUpperCase()}</span>
+                <span class="tag-name" lang={code}>
+                  {name}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <span class="tag-price">$48</span>
+      </div>
+    </div>
+
+    <div class="wrap hero-copy">
+      <h1>Sell in 30 languages by Friday</h1>
+      <div class="hero-action">
+        <p>
+          Versalo translates your Shopify store into 30 languages in one click.
+        </p>
+        <a class="button" href="#signup">Translate my store</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import Pricing from '../components/Pricing.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+
+<Layout
+  title="Versalo: translate your Shopify store into 30 languages"
+  description="Versalo translates your Shopify store into 30 languages in one click, so shoppers abroad can read what you sell. Starter is $19/month."
+>
+  <main>
+    <Hero />
+    <Benefits />
+    <div class="panel checkout">
+      <div class="wrap checkout-grid">
+        <Pricing />
+        <SignupForm />
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p class="wrap">
+      Versalo is a fictional product, made for a landing page challenge.
+    </p>
+  </footer>
+</Layout>
+
+<script>
+  import '../scripts/motion';
+</script>

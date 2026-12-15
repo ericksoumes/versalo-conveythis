@@ -1,0 +1,114 @@
+<section class="signup" id="signup" aria-labelledby="signup-title">
+  <div id="signup-panel">
+    <h2 id="signup-title">Sign up for Starter</h2>
+    <p class="signup-intro">Add your name and email to get started.</p>
+
+    <form id="signup-form" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-describedby="name-error"
+        />
+        <p class="error" id="name-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          aria-describedby="email-error"
+        />
+        <p class="error" id="email-error" hidden></p>
+      </div>
+
+      <button class="button" type="submit">Sign up for $19/month</button>
+    </form>
+  </div>
+
+  <div class="success" id="signup-success" role="status" tabindex="-1"></div>
+</section>
+
+{/* is:inline keeps the dataLayer call in the page exactly as written. */}
+<script is:inline>
+  (() => {
+    window.dataLayer = window.dataLayer || [];
+
+    const panel = document.getElementById('signup-panel');
+    const form = document.getElementById('signup-form');
+    const success = document.getElementById('signup-success');
+    const { name, email } = form.elements;
+    const fields = [name, email];
+    let submitted = false;
+
+    // The page shows its own messages. Without JavaScript, the browser's remain.
+    form.noValidate = true;
+
+    // The browser accepts "ana@shop" and "ana..b@shop.com", so check the dots too.
+    const emailPattern = /^[^\s@.]+(\.[^\s@.]+)*@([^\s@.]+\.)+(?!\d+$)[^\s@.]{2,}$/;
+
+    function getError(field) {
+      const value = field.value.trim();
+      if (field === name) return value ? '' : 'Enter your name.';
+      if (email.validity.typeMismatch || email.validity.badInput) {
+        return 'Enter a valid email, like ana@yourstore.com.';
+      }
+      if (!value) return 'Enter your email.';
+      return emailPattern.test(value)
+        ? ''
+        : 'Enter a valid email, like ana@yourstore.com.';
+    }
+
+    function validate(field) {
+      const message = getError(field);
+      const error = document.getElementById(`${field.id}-error`);
+      error.textContent = message;
+      error.hidden = !message;
+      field.setAttribute('aria-invalid', String(Boolean(message)));
+      return !message;
+    }
+
+    fields.forEach((field) => {
+      // Check a field once the visitor leaves it, if they typed something.
+      field.addEventListener('blur', () => {
+        if (field.value) validate(field);
+      });
+      // After an error, clear it as soon as the value is fixed.
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validate(field);
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (submitted) return;
+
+      const invalid = fields.filter((field) => !validate(field));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+
+      submitted = true;
+      window.dataLayer.push({event: "generate_lead", plan: "starter"});
+
+      const title = document.createElement('h2');
+      title.textContent = 'You’re signed up';
+      const text = document.createElement('p');
+      text.textContent = `Thanks, ${name.value.trim()}. We have you down for Starter with ${email.value.trim()}.`;
+      success.append(title, text);
+      panel.hidden = true;
+      success.focus();
+    });
+  })();
+</script>
